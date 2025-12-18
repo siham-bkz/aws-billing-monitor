@@ -11,6 +11,4 @@ variable "email_alert" {
     sensitive= true
     type= string
     
-
 }
-
