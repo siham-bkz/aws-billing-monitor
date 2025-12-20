@@ -1,13 +1,8 @@
-  
 
-provider "vault" {
-  # Configuration options
-   address = "http://localhost:8200"
-   token = "root"
-}
-data "vault_generic_secret" "billing_gardien"  {
-        path = "secret/aws-billing-monitor"
-
+data "vault_kv_secret_v2" "billing_config"  {
+        mount = "secret"
+        name = "aws-billing-monitor"
+ }
 
 
 

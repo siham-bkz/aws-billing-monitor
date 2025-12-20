@@ -6,7 +6,7 @@ terraform {
     }
      vault= {
       source = "hashicorp/vault"
-      version = "5.6.0"
+      version = "3.25.0"
      }                                                                                                             
                                                                                                                                                                                                                 
   }
@@ -14,11 +14,11 @@ terraform {
 
 
 provider "aws" {
-  region = local.aws_region
+  region = "us-east-1"
 }
 
 provider "vault" {
 
-address = "http://localhost"
+address = "http://localhost:8200"
 
 }
