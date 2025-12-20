@@ -1,12 +1,12 @@
 resource "aws_sns_topic" "aws_billing" {
-  name = "aws-billing-topic"
+  name = local.sns_topic_name
 }
 
 
 resource "aws_sns_topic_subscription" "billing_email" {
   topic_arn = aws_sns_topic.aws_billing.arn
   protocol  = "email"
-  endpoint  = var.email_alert # Your email
+  endpoint  = local.email_alert # Your email
   
   # Wait for email confirmation
   confirmation_timeout_in_minutes = 10
@@ -24,7 +24,7 @@ resource "aws_cloudwatch_metric_alarm" "billing_alarm" {
   namespace                 = "AWS/Billing"
   period                    = "21600"
   statistic                 = "Maximum"
-  threshold                 = var.billing_threshold
+  threshold                 = local.billing_threshold
   alarm_actions = [aws_sns_topic.aws_billing.arn]
 
   dimensions = {

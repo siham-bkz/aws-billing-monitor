@@ -1,14 +1,25 @@
-variable  "billing_threshold" {
-
-    description= "the value of the billing limites "
-    default= 50
-
+# variables.tf - Layer 2 fallbacks
+variable "email_alert" {
+  description = "Email for alerts (override via .tfvars or env)"
+  type        = string
+  default     = null  # ← No default, encourages using Vault
+  sensitive   = true
 }
 
-variable "email_alert" {
+variable "billing_threshold" {
+  description = "Billing threshold in USD"
+  type        = number
+  default     = null  # ← No default, must come from Vault or .tfvars
+}
 
-    description= "the email where the notification billing is sent"
-    sensitive= true
-    type= string
-    
+variable "aws_region" {
+  description = "AWS region"
+  type        = string
+  default     = null
+}
+
+variable "sns_topic_name" {
+  description = "SNS topic name"
+  type        = string
+  default     = null
 }
