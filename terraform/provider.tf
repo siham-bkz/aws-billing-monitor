@@ -4,12 +4,21 @@ terraform {
       source = "hashicorp/aws"
       version = "6.23.0"
     }
-     vault = {                                                                                                                 source = "hashicorp/vault"                                                                                              version = "5.6.0"                                                                                                     }         
+     vault= {
+      source = "hashicorp/vault"
+      version = "5.6.0"
+     }                                                                                                             
+                                                                                                                                                                                                                
   }
 }
 
+
 provider "aws" {
-  region = "us-east-1"
+  region = local.aws_region
 }
 
-provider "vault" {                                                                                                        # Configuration options                                                                                                  address = "http://localhost:8200"                                                                                       token = "root"                                                                                                       }                                                                                                                          
+provider "vault" {
+
+address = "http://localhost"
+
+}
